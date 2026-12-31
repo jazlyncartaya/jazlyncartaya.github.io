@@ -1,0 +1,484 @@
+/* The guide uses the shared site header, then a single reading column. */
+.guide {
+  --guide-gray: #c9c9c9;
+  display: block;
+  width: min(89%, 42.5rem);
+  max-width: none;
+  padding-top: clamp(1.5rem, 4vw, 3.625rem);
+  letter-spacing: 0.01em;
+  word-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.guide a { color: var(--link); }
+.guide a:hover, .guide a:focus-visible { color: var(--hover); }
+.guide strong { font-weight: var(--emphasis-weight); }
+.guide h1, .guide h2, .guide h3, .guide h4, .guide .subtitle, .toc-main {
+  color: #222;
+  font: 400 0.96875rem/1.5 "Oswald", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-wrap: pretty;
+}
+.guide :is(h2, h3, h4)[id] { scroll-margin-top: 1.75rem; }
+.guide :is(h2, h3, h4) strong { font-weight: inherit; }
+.guide .byline {
+  color: #686868;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-align: center;
+  font-weight: var(--emphasis-weight);
+}
+.guide .byline a { color: inherit; }
+.guide h1 {
+  font-size: 1.375rem;
+  letter-spacing: 0.085em;
+  margin: 2rem 0 2.5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.guide .subtitle {
+  text-align: center;
+  margin: 0 0 2.375rem;
+  text-wrap: balance;
+}
+
+/* Keep the prose in step with the biography, including its lowercase height. */
+@media (width > 58rem) {
+  .guide .byline {
+    color: #737373;
+    font-weight: 450;
+    font-size-adjust: 0.4;
+    letter-spacing: 0.12em;
+  }
+
+  .guide p:not(.byline, .subtitle, .aside), .checklist label, .writing-comparison {
+    font-size-adjust: 0.46;
+    letter-spacing: 0.016em;
+    word-spacing: 0.014em;
+  }
+
+  .guide { line-height: 1.9; }
+}
+
+.guide .center { text-align: center; }
+.guide section { margin-top: 4.5rem; }
+.guide section > h2 {
+  font-size: 1.34rem;
+  line-height: 1.35;
+  text-align: center;
+  margin: 0 0 2rem;
+}
+.guide h3.subsection {
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 3.25rem 0 2rem;
+}
+.guide .rule { margin: 0 0 1.4rem; }
+.guide #rule-2, .guide #rule-2 + .aside {
+  display: inline;
+  margin: 0;
+}
+.guide .aside {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  font-style: italic;
+}
+.guide .illustrated h3.center { clear: both; margin: 2rem 0 0; }
+.guide .return {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem 0 0 auto;
+  font-size: 0.875rem;
+}
+.guide section:last-child p.center { margin-top: 2.25rem; }
+.guide blockquote, .paper-excerpts {
+  margin: 1.25em clamp(1rem, 4vw, 2.5rem);
+}
+/* Draw the line in the existing indent so it doesn't narrow the quotation. */
+.guide blockquote:not(.argument) { position: relative; }
+.guide blockquote:not(.argument)::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.15em;
+  inset-inline-start: -1rem;
+  border-inline-start: 2px solid var(--guide-gray);
+}
+.guide blockquote .justify { text-align: justify; hyphens: auto; }
+.paper-excerpts {
+  clear: both;
+  scroll-margin-top: 2rem;
+  text-align: left;
+}
+.guide .paper-excerpts blockquote { margin: 0; }
+.excerpt-label {
+  margin-bottom: 0.375rem;
+  font: 400 0.875rem/1.5 "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  break-after: avoid;
+}
+.excerpt-label span {
+  margin-left: 0.25em;
+  color: #535353;
+  font-family: "Albert Sans", sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.paper-excerpts blockquote + .excerpt-label { margin-top: 1.5rem; }
+#berstler-excerpts blockquote:first-of-type p { text-wrap: balance; }
+/* The two student examples use the full column below Plato’s excerpt. */
+.quotation-examples { margin: 1.25em 0; }
+.quotation-examples dd { margin: 0; }
+.quotation-examples dd + dt { margin-top: 1.5rem; }
+.guide .argument { clear: both; break-inside: avoid; }
+.guide .argument p {
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr);
+  margin: 0;
+}
+.guide ul { padding-left: 2.35em; }
+.guide li + li { margin-top: 0.4em; }
+.guide li::marker { font-size: 0.7em; }
+.thesis-roadmap { text-wrap: balance; }
+
+/* Align each check with the first line of the Berstler example. */
+.thesis-points {
+  list-style: none;
+  scroll-margin-top: 4rem;
+}
+.thesis-points > li { position: relative; }
+.thesis-points > li > svg {
+  position: absolute;
+  left: -1.375em;
+  top: 0.95em;
+  top: 0.5lh;
+  transform: translateY(-50%);
+  width: 0.75em;
+  height: 0.825em;
+  fill: #000;
+}
+
+/* The four strategies and the revision question in section 1.2. */
+.writing-strategies {
+  margin: 1.0625em 0 0;
+  padding-left: 1.65em;
+  list-style-position: outside;
+}
+.writing-strategies > li { padding-left: 0.25em; }
+.writing-strategies > li + li { margin-top: 1em; }
+.writing-strategies > li::marker {
+  font-size: 0.875em;
+  font-weight: 400;
+}
+.relevance-question {
+  margin: 1.5em clamp(1rem, 4vw, 2.5rem);
+  break-inside: avoid;
+  text-wrap: balance;
+}
+
+/* Comparable phrases start in the same column, even when a sentence wraps. */
+.writing-comparison {
+  clear: both;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 1.25em 0 0;
+  text-align: left;
+  line-height: 1.65;
+  font-weight: 300;
+  break-inside: avoid;
+}
+.writing-comparison + p { margin-top: 1.25em; }
+.writing-comparison :is(th, td) {
+  vertical-align: top;
+  padding: 0;
+  border: 0;
+}
+.writing-comparison th {
+  box-sizing: border-box;
+  width: 9.25rem;
+  padding-right: 1rem;
+  text-align: left;
+  font-weight: var(--emphasis-weight);
+}
+.writing-comparison tr + tr > * { padding-top: 0.625em; }
+.writing-comparison td { text-wrap: pretty; }
+@media (width > 36rem) {
+  #rule-16 ~ .writing-comparison th { width: 15rem; }
+}
+
+/* Keep the questions together below the film still. */
+#rule-17 ~ ul {
+  clear: both;
+  margin-block: 1.25rem 1rem;
+}
+
+/* Inline notes wrap with the words they mark. */
+.guide mark {
+  color: inherit;
+  background: linear-gradient(transparent 8%, var(--highlight) 8% 96%, transparent 96%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.yellow { --highlight: #fee6ad; }
+.green { --highlight: #aacdb9; }
+.lavender { --highlight: #e2dbec; }
+@supports (color: color-mix(in srgb, purple, white)) {
+  .lavender { --highlight: color-mix(in srgb, var(--link) 23%, white); }
+}
+.guide .underline {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 4' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q48 .1 100 2.3' stroke='%23222222' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat left bottom / 100% 0.25em;
+  padding-bottom: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Illustrations, captions and page samples */
+.highlight-key .pink { --highlight: #e8b2e7; }
+.highlight-key .orange { --highlight: #ffc1a7; }
+.highlight-key .blue { --highlight: #b2c1fe; }
+.highlight-key, .highlight-key dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+}
+.highlight-key {
+  clear: both;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  scroll-margin-top: 1.75rem;
+  break-inside: avoid;
+}
+.highlight-key .excerpt-label, .highlight-key dl, .highlight-key dd { margin: 0; }
+/* Keep each color's name available to screen readers. */
+.highlight-key dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.highlight-key dd {
+  background: var(--highlight);
+  padding-inline: 0.3em;
+  print-color-adjust: exact;
+}
+.guide img { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+.film-pair, .pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 2.125rem 0;
+}
+.film-pair { gap: 2.125rem; }
+.film-pair img { aspect-ratio: 1.5; object-fit: cover; }
+.pages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.illustrated {
+  display: flow-root;
+  margin: 2.125rem 0 0;
+}
+.illustrated + p { margin-top: 1.0625rem; }
+.illustrated figure { width: calc(50% - 1rem); }
+.illustrated .right { float: right; margin: 0 0 1.25rem 2rem; }
+.illustrated .right img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+/* Keep faces, signs and subtitles in view when framing taller or wider stills. */
+.right img[src$="03-skeletons.webp"],
+.right img[src$="04-bedford-falls.webp"],
+.right img[src$="18-philosophers.webp"] { object-position: top; }
+.right img[src$="11-mary-poppins.webp"] { object-position: bottom; }
+.right img[src$="27-objection.webp"] { object-position: left; }
+.right img[src$="31-the-wizard-of-oz.webp"] { object-position: 50% 5%; }
+.right img[src$="32-snow-white.webp"] { object-position: 50% 65%; }
+.illustrated .left { float: left; margin: 0 2rem 1.25rem 0; }
+.guide figcaption {
+  font-size: 0.75rem;
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+  text-align: left;
+  margin-top: 0.9rem;
+}
+.guide .film-link, .guide .enlarge { display: block; }
+.guide .enlarge { cursor: zoom-in; }
+.guide .film-link:hover, .guide .enlarge:hover {
+  outline: 1px solid var(--link);
+  outline-offset: 0.2rem;
+}
+
+/* Contents and the ten-item submission checklist */
+.guide .contents, .checklist {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.35rem 1.5rem;
+  text-align: left;
+  background: linear-gradient(rgba(250,248,255,0.78), rgba(250,248,255,0.3));
+  line-height: 1.7;
+  font-size: 1rem;
+  letter-spacing: inherit;
+  margin: 2rem 0;
+}
+.guide .contents { margin-top: 2.75rem; }
+.guide .contents h2 { text-align: center; margin: 0 0 1rem; }
+.contents ul { padding-left: 0; list-style: none; margin: 0; }
+.contents ul ul { padding-left: 1.35rem; margin: 0.35rem 0 0.85rem; }
+.contents li + li { margin-top: 0.5rem; }
+.contents > ul > li:nth-last-child(2) { margin-top: 1rem; }
+.contents a { display: block; padding: 0; }
+.contents .toc-main { color: inherit; }
+.contents .toc-detail {
+  display: block;
+  margin: 0.125rem 0 0 1.35rem;
+  color: #8468a1;
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.contents a:is(:hover, :focus-visible) .toc-detail { color: var(--hover); }
+@media print, (prefers-contrast: more) {
+  .guide { --guide-gray: #535353; }
+  .contents .toc-detail { color: var(--guide-gray); }
+}
+.checklist h3 { margin: 0 0 1rem; }
+.checklist h3:not(:first-child) { margin-top: 1.75rem; }
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0.7rem 0;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.checklist input {
+  accent-color: var(--link);
+  width: 1rem;
+  height: 1rem;
+  margin: 0.26rem 0 0;
+  flex: none;
+  cursor: pointer;
+}
+.checklist input:focus-visible, #viewer button:focus-visible {
+  outline: 2px solid var(--hover);
+  outline-offset: 0.2rem;
+}
+
+/* The image links also work when JavaScript is disabled. */
+#viewer {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  width: min(96vw, 65rem);
+  max-width: none;
+  max-height: 95vh;
+  max-height: 95dvh;
+  background: white;
+}
+#viewer::backdrop { background: rgba(15,13,21,.72); }
+html:has(#viewer[open]) { overflow: hidden; }
+.viewer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0 0.625rem;
+}
+.viewer-bar button {
+  font: inherit;
+  color: var(--hover);
+  background: none;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+.viewer-bar button:hover { text-decoration: underline; }
+.image-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(95vh - 3.5rem);
+  max-height: calc(95dvh - 3.5rem);
+}
+.image-scroll img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: calc(95vh - 3.5rem);
+  max-height: calc(95dvh - 3.5rem);
+  margin-inline: auto;
+  cursor: zoom-in;
+}
+/* Keep the same page frame in both views, including the full margins. */
+.guide img.paper-page, .image-scroll img.paper-page {
+  --page-ratio: 1350 / 1964;
+  aspect-ratio: var(--page-ratio);
+  object-fit: contain;
+  background: white;
+}
+/* Hide the two black columns at the right edge, plus one pixel for scaling. */
+.paper-page[src$="09-berstler-6.webp"],
+.paper-page[src$="10-berstler-7.webp"] {
+  clip-path: inset(0 calc(0.15% + 1px) 0 0);
+}
+.image-scroll:not(.zoomed) img.paper-page {
+  width: 100%;
+  max-width: min(100%, calc((95vh - 3.5rem) * var(--page-ratio)));
+  max-width: min(100%, calc((95dvh - 3.5rem) * var(--page-ratio)));
+}
+.image-scroll.zoomed img {
+  width: max(100%, 55rem);
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.image-scroll.zoomed img.argument-map {
+  width: clamp(55rem, 200%, 2048px);
+}
+@media (max-width: 40rem) {
+  .guide { padding-top: 0.85rem; line-height: 1.8; }
+  .guide h1 { font-size: 1.25rem; margin: 1.5rem 0; }
+  .guide .subtitle { margin-bottom: 1.8rem; }
+  .guide section { margin-top: 3.25rem; }
+  .guide .contents, .checklist { padding: 1rem; }
+  .guide .contents { margin-top: 2rem; }
+  .contents ul ul, .contents .toc-detail { padding: 0; margin-left: 0.8rem; }
+  .guide blockquote, .paper-excerpts { margin-inline: 1rem; }
+  .guide blockquote .justify { text-align: left; }
+  .guide ul:not(.contents ul) { padding-left: 1.5rem; }
+  .illustrated { display: flex; flex-direction: column; margin-top: 2.5rem; }
+  .illustrated .rule { order: -1; }
+  .illustrated figure.right, .illustrated figure.left {
+    float: none;
+    width: min(100%, 25rem);
+    margin: 0 auto 1.5rem;
+  }
+  .guide figcaption { font-size: 0.8125rem; margin-top: 0.7rem; }
+  .pages, .film-pair { gap: 0.85rem; }
+}
+@media (max-width: 36rem) {
+  .writing-comparison, .writing-comparison :is(tbody, tr, th, td) { display: block; }
+  .writing-comparison th { width: auto; padding-right: 0; }
+  .writing-comparison tr + tr > td { padding-top: 0; }
+}
+@media (max-width: 32rem) {
+  .film-pair { grid-template-columns: 1fr; }
+  .film-pair img { aspect-ratio: auto; }
+}
+@media print {
+  body { padding: 0; }
+  #top, .guide .return, #viewer { display: none; }
+  .guide { width: auto; padding: 0; color: black; font-size: 11pt; line-height: 1.55; }
+  .guide :is(h1,h2,h3,h4) { break-after: avoid; }
+  .guide :is(figure, label, .pages, .film-pair) { break-inside: avoid; }
+  .guide mark { print-color-adjust: exact; }
+}
